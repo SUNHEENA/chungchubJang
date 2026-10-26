@@ -55,13 +55,11 @@ document.querySelector('#app').innerHTML = `
     <audio data-wedding-music src="${weddingMusic}" preload="metadata" loop playsinline></audio>
 
     <section class="cover" aria-label="모바일 청첩장 커버">
-      <img class="cover__image" src="${heroPhoto}" alt="눈 내리는 풍경 속 신랑 신부 일러스트" />
+      <img class="cover__image" src="${heroPhoto}" alt="파스텔톤 꽃 배경의 신랑 신부 웨딩 사진" />
       <div class="cover__veil"></div>
       <div class="cover__text">
-        <div class="cover-name-card" aria-label="신랑 신부 이름">
-          <span>${couple.groom}</span>
-          <em>&</em>
-          <span>${couple.bride}</span>
+        <div class="cover-name-card" aria-label="감사 합니다">
+          <span>감사 합니다</span>
         </div>
       </div>
     </section>
