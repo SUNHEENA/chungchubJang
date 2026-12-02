@@ -48,6 +48,11 @@ const galleryItems = Object.entries(galleryModules)
   }));
 const mapQuery = encodeURIComponent('홀리데이 인 광주 광주광역시 서구 치평동 상무누리로 55');
 const calendarToday = new Date();
+const calendarYear = calendarToday.getFullYear();
+const calendarMonth = calendarToday.getMonth();
+const calendarMonthStart = new Date(calendarYear, calendarMonth, 1);
+const calendarDays = new Date(calendarYear, calendarMonth + 1, 0).getDate();
+const calendarMonthName = calendarToday.toLocaleDateString('en-US', { month: 'long' });
 
 document.querySelector('#app').innerHTML = `
   <main class="invitation">
@@ -99,7 +104,7 @@ document.querySelector('#app').innerHTML = `
     <section class="section calendar reveal" aria-label="예식 달력">
       <div class="section-heading">
         <span>Calendar</span>
-        <h2>October 2026</h2>
+        <h2>${calendarMonthName} ${calendarYear}</h2>
       </div>
       <div class="calendar-grid calendar-grid--week">
         ${['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].map((day, index) => {
@@ -109,25 +114,19 @@ document.querySelector('#app').innerHTML = `
         }).join('')}
       </div>
       <div class="calendar-grid">
-        ${Array.from({ length: 35 }, (_, index) => {
-          const day = index - 3;
-          if (day < 1 || day > 31) {
+        ${Array.from({ length: Math.ceil((calendarMonthStart.getDay() + calendarDays) / 7) * 7 }, (_, index) => {
+          const day = index - calendarMonthStart.getDay() + 1;
+          if (day < 1 || day > calendarDays) {
             return '<span class="calendar-day is-empty"></span>';
           }
 
           const dayOfWeek = index % 7;
           const weekendClass = dayOfWeek === 0 || dayOfWeek === 6 ? ' is-weekend' : '';
-          const weddingClass = day === 25 ? ' is-wedding' : '';
-          const todayClass = calendarToday.getFullYear() === 2026 &&
-            calendarToday.getMonth() === 9 &&
-            calendarToday.getDate() === day
-            ? ' is-today'
-            : '';
+          const todayClass = day === calendarToday.getDate() ? ' is-today' : '';
 
-          return `<span class="calendar-day${weekendClass}${weddingClass}${todayClass}">${day}</span>`;
+          return `<span class="calendar-day${weekendClass}${todayClass}">${day}</span>`;
         }).join('')}
       </div>
-      <p class="countdown" data-countdown></p>
     </section>
 
     <section id="gallery" class="section gallery reveal" aria-label="웨딩 갤러리">
@@ -281,26 +280,6 @@ document.querySelector('#app').innerHTML = `
   </div>
 
 `;
-
-const weddingDate = new Date('2026-10-25T14:00:00+09:00');
-const countdown = document.querySelector('[data-countdown]');
-
-const updateCountdown = () => {
-  const remaining = weddingDate.getTime() - Date.now();
-
-  if (remaining <= 0) {
-    countdown.textContent = '오늘은 예식일입니다.';
-    return;
-  }
-
-  const days = Math.floor(remaining / 86400000);
-  const hours = Math.floor((remaining % 86400000) / 3600000);
-  const minutes = Math.floor((remaining % 3600000) / 60000);
-  countdown.textContent = `예식까지 ${days}일 ${hours}시간 ${minutes}분`;
-};
-
-updateCountdown();
-setInterval(updateCountdown, 60000);
 
 const musicToggle = document.querySelector('[data-music-toggle]');
 const weddingAudio = document.querySelector('[data-wedding-music]');
